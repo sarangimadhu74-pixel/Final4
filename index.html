@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #ffe6ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  overflow: hidden;
+}
+
+body.celebrate {
+  background: #ffd1dc url("doodle.png") center/cover no-repeat;
+  font-family: 'Trebuchet MS', sans-serif;
+}
+
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 340px;
+  z-index: 10;
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: 24px;
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 24px;
+  border-radius: 25px;
+  border: none;
+  font-size: 16px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: #ccc;
+}
+
+.message {
+  display: none;
+  font-size: 24px;
+  font-weight: 900;
+  color: #ff2f5e;
+  margin-top: 10px;
+}
+
+.fall {
+  position: fixed;
+  top: -20px;
+  animation: fall linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Audio MUST be here -->
+<audio id="song" preload="auto">
+  <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1 id="question">Will you be my Valentine, Mittu? 💕</h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yesBtn">YES ❤️</button>
+    <button id="noBtn">NO 😤</button>
+  </div>
+
+  <div class="message" id="message">
+    REALLY???? 😍😍<br>
+    I thought you’d NEVER say YES 😌💖
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const buttons = document.getElementById("buttons");
+const question = document.getElementById("question");
+const message = document.getElementById("message");
+const song = document.getElementById("song");
+
+/* NO runs away */
+function moveNo() {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 80 - 40;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* YES click — AUDIO MUST START HERE */
+yesBtn.addEventListener("click", () => {
+  question.style.display = "none";
+  buttons.style.display = "none";
+  message.style.display = "block";
+
+  document.body.classList.add("celebrate");
+
+  // SAFARI-SAFE AUDIO
+  song.muted = false;
+  song.load();
+  song.play().catch(() => {
+    console.log("Safari blocked autoplay — user interaction required");
+  });
+
+  startFalling();
+});
+
+/* Falling effects */
+function startFalling() {
+  setInterval(createHeart, 400);
+  setInterval(createConfetti, 300);
+}
+
+function createHeart() {
+  const el = document.createElement("div");
+  el.textContent = "💖";
+  el.className = "fall";
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = Math.random() * 20 + 15 + "px";
+  el.style.animationDuration = Math.random() * 3 + 3 + "s";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 6000);
+}
+
+function createConfetti() {
+  const el = document.createElement("div");
+  el.textContent = "🎉";
+  el.className = "fall";
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = Math.random() * 16 + 12 + "px";
+  el.style.animationDuration = Math.random() * 3 + 2 + "s";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 6000);
+}
+</script>
+
+</body>
+</html>
